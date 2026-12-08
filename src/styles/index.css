@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f3eee5;
+  --color-sand: #eae1d4;
+  --color-card: #faf7f1;
+  --color-champagne: #c5a77d;
+  --color-gold: #a88a61;
+  --color-espresso: #342b24;
+  /* taupe darkened from #75695c so body text passes 4.5:1 on sand */
+  --color-taupe: #6e6356;
+  /* accessible accent text: bronze for small text (4.5:1 on sand), antique for large display text (3:1) */
+  --color-bronze: #766144;
+  --color-antique: #977c57;
+  --color-line: #dcd1c2;
+
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --font-deva: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+  button,
+  select,
+  summary,
+  [role='tab'] {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-espresso);
+  }
+  /* currentColor always contrasts with its own background, light or dark section */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.28em];
+  }
+  .container-lux {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden px-7 py-3.5 text-[13px] font-semibold tracking-[0.08em] uppercase transition-colors duration-500;
+  }
+  /* champagne sweep on hover */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-champagne);
+    transform: translateY(101%);
+    transition: transform 0.6s var(--ease-lux);
+    z-index: 0;
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn > * {
+    position: relative;
+    z-index: 1;
+  }
+  .btn-dark {
+    @apply bg-espresso text-ivory hover:text-espresso;
+  }
+  .btn-light {
+    @apply bg-ivory text-espresso;
+  }
+  .btn-outline {
+    @apply border border-current hover:border-champagne hover:text-espresso;
+  }
+  .link-lux {
+    @apply relative inline-flex items-center gap-2 font-semibold;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+    transition: background-size 0.5s var(--ease-lux);
+  }
+  .link-lux:hover {
+    background-size: 100% 1px;
+  }
+  .field {
+    @apply w-full border-0 border-b border-line bg-transparent px-0 py-3 text-espresso placeholder:text-taupe/60 focus:border-bronze focus:shadow-[0_1px_0_var(--color-bronze)] focus:outline-none aria-[invalid=true]:border-[#9a3b2a] transition-[border-color,box-shadow];
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
